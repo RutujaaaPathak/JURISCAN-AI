@@ -5,114 +5,61 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
+:root,
+.dark {
   --radius: 0.5rem;
 
-  /* Surfaces — warm paper with champagne undertones */
-  --background: oklch(0.972 0.008 92);
-  --foreground: oklch(0.25 0.03 258);
-  --card: oklch(0.995 0.004 92);
-  --card-foreground: oklch(0.25 0.03 258);
-  --popover: oklch(0.995 0.004 92);
-  --popover-foreground: oklch(0.25 0.03 258);
+  /* Surfaces — warm Indian Khadi legal parchment ivory & beige (exact match to Envato template) */
+  --background: oklch(0.975 0.012 85); /* #FAF5EA warm rich beige */
+  --foreground: oklch(0.18 0.02 25);   /* #1A1315 deep charcoal indian ink */
+  --card: #FFFFFF;                     /* #FFFFFF crisp white cards */
+  --card-foreground: oklch(0.18 0.02 25);
+  --popover: #FFFFFF;
+  --popover-foreground: oklch(0.18 0.02 25);
 
-  /* Brand — muted bronze-gold */
-  --primary: oklch(0.6 0.11 78);
-  --primary-foreground: oklch(0.99 0.01 90);
-  --secondary: oklch(0.955 0.008 92);
-  --secondary-foreground: oklch(0.33 0.03 258);
-  --muted: oklch(0.955 0.008 92);
-  --muted-foreground: oklch(0.5 0.02 258);
-  --accent: oklch(0.95 0.022 85);
-  --accent-foreground: oklch(0.42 0.09 75);
+  /* Brand — Indian Supreme Court Crimson Maroon */
+  --primary: oklch(0.40 0.16 22);      /* #7A1926 */
+  --primary-foreground: #FFFFFF;
+  --secondary: oklch(0.94 0.015 80);   /* #F3ECE1 antique cream beige */
+  --secondary-foreground: oklch(0.24 0.03 25);
+  --muted: oklch(0.94 0.015 80);
+  --muted-foreground: oklch(0.42 0.025 35); /* #5A4E51 readable deep muted */
+  --accent: oklch(0.72 0.12 82);       /* #C5A059 burnished brass gold */
+  --accent-foreground: #2A1D05;
 
   /* Semantic status */
-  --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: oklch(0.99 0.01 27);
-  --success: oklch(0.5 0.1 152);
-  --success-foreground: oklch(0.99 0.012 152);
-  --warning: oklch(0.62 0.12 70);
-  --warning-foreground: oklch(0.28 0.05 70);
-  --info: oklch(0.5 0.08 245);
-  --info-foreground: oklch(0.99 0.005 245);
+  --destructive: oklch(0.52 0.20 25);
+  --destructive-foreground: #FFFFFF;
+  --success: oklch(0.50 0.14 152);
+  --success-foreground: #FFFFFF;
+  --warning: oklch(0.68 0.15 75);
+  --warning-foreground: #2A1C05;
+  --info: oklch(0.48 0.15 250);
+  --info-foreground: #FFFFFF;
 
-  /* Lines & focus */
-  --border: oklch(0.9 0.008 90);
-  --input: oklch(0.885 0.009 90);
-  --ring: oklch(0.6 0.11 78);
+  /* Lines & focus — warm antique brass hairline */
+  --border: rgba(197, 160, 89, 0.32);
+  --input: rgba(197, 160, 89, 0.32);
+  --ring: oklch(0.40 0.16 22);
 
-  /* Data visualisation */
-  --chart-1: oklch(0.6 0.11 78);
-  --chart-2: oklch(0.62 0.08 55);
-  --chart-3: oklch(0.55 0.07 245);
-  --chart-4: oklch(0.6 0.07 195);
-  --chart-5: oklch(0.7 0.02 90);
+  /* Data visualisation — Indian Court palette */
+  --chart-1: oklch(0.40 0.16 22);
+  --chart-2: oklch(0.72 0.12 82);
+  --chart-3: oklch(0.50 0.14 152);
+  --chart-4: oklch(0.68 0.15 75);
+  --chart-5: oklch(0.52 0.20 25);
 
   /* Sidebar */
-  --sidebar: oklch(0.96 0.007 92);
-  --sidebar-foreground: oklch(0.3 0.03 258);
-  --sidebar-primary: oklch(0.6 0.11 78);
-  --sidebar-primary-foreground: oklch(0.99 0.01 90);
-  --sidebar-accent: oklch(0.93 0.022 85);
-  --sidebar-accent-foreground: oklch(0.42 0.09 75);
-  --sidebar-border: oklch(0.9 0.008 90);
-  --sidebar-ring: oklch(0.6 0.11 78);
+  --sidebar: #FAF5EA;
+  --sidebar-foreground: oklch(0.18 0.02 25);
+  --sidebar-primary: oklch(0.40 0.16 22);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F2EAE0;
+  --sidebar-accent-foreground: oklch(0.18 0.02 25);
+  --sidebar-border: rgba(197, 160, 89, 0.25);
+  --sidebar-ring: oklch(0.40 0.16 22);
 
   color-scheme: light;
-}
-
-.dark {
-  /* Surfaces — midnight navy and charcoal */
-  --background: oklch(0.12 0.022 258);
-  --foreground: oklch(0.97 0.008 90);
-  --card: oklch(0.155 0.026 258);
-  --card-foreground: oklch(0.97 0.008 90);
-  --popover: oklch(0.155 0.026 258);
-  --popover-foreground: oklch(0.97 0.008 90);
-
-  /* Brand — warm champagne gold */
-  --primary: oklch(0.83 0.12 85);
-  --primary-foreground: oklch(0.11 0.02 260);
-  --secondary: oklch(0.18 0.024 258);
-  --secondary-foreground: oklch(0.92 0.01 90);
-  --muted: oklch(0.16 0.022 258);
-  --muted-foreground: oklch(0.70 0.02 255);
-  --accent: oklch(0.22 0.03 75);
-  --accent-foreground: oklch(0.90 0.07 85);
-
-  /* Semantic status */
-  --destructive: oklch(0.64 0.19 25);
-  --destructive-foreground: oklch(0.16 0.03 25);
-  --success: oklch(0.72 0.1 155);
-  --success-foreground: oklch(0.16 0.03 155);
-  --warning: oklch(0.78 0.12 72);
-  --warning-foreground: oklch(0.2 0.04 72);
-  --info: oklch(0.68 0.09 240);
-  --info-foreground: oklch(0.16 0.02 240);
-
-  /* Lines & focus */
-  --border: oklch(0.95 0.02 90 / 10%);
-  --input: oklch(0.95 0.02 90 / 12%);
-  --ring: oklch(0.83 0.12 85);
-
-  /* Data visualisation */
-  --chart-1: oklch(0.83 0.12 85);
-  --chart-2: oklch(0.68 0.08 55);
-  --chart-3: oklch(0.66 0.07 245);
-  --chart-4: oklch(0.68 0.07 195);
-  --chart-5: oklch(0.8 0.02 90);
-
-  /* Sidebar */
-  --sidebar: oklch(0.125 0.022 258);
-  --sidebar-foreground: oklch(0.90 0.012 92);
-  --sidebar-primary: oklch(0.83 0.12 85);
-  --sidebar-primary-foreground: oklch(0.11 0.02 260);
-  --sidebar-accent: oklch(0.17 0.025 258);
-  --sidebar-accent-foreground: oklch(0.92 0.06 85);
-  --sidebar-border: oklch(0.95 0.02 90 / 8%);
-  --sidebar-ring: oklch(0.83 0.12 85);
-
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -150,8 +97,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-heading: var(--font-sans);
+  --font-heading: 'Cinzel', 'Playfair Display', Georgia, serif;
   --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -218,51 +166,50 @@
 }
 
 @layer utilities {
-  /* Layered ambient lighting used behind hero sections and app shells. */
+  /* Layered ambient lighting with subtle Indian Courtroom velvet sheen */
   .bg-app-sheen {
     background-image:
       radial-gradient(
         56rem 32rem at 50% -10%,
-        rgba(229, 193, 88, 0.08),
+        rgba(142, 36, 48, 0.12),
         transparent 65%
       ),
       radial-gradient(
         46rem 28rem at 100% 5%,
-        rgba(18, 36, 68, 0.22),
+        rgba(197, 160, 89, 0.08),
         transparent 60%
       ),
       radial-gradient(
         46rem 28rem at 0% 95%,
-        rgba(16, 30, 58, 0.18),
+        rgba(74, 18, 26, 0.15),
         transparent 60%
       );
   }
 
-  /* Stronger, centred champagne glow for the landing hero matching reference screenshot. */
+  /* Prestigious Indian Legal Parchment & Beige Atmosphere (like Envato template) */
   .bg-hero {
-    background-color: #060912;
+    background-color: #FAF7F2;
     background-image:
       radial-gradient(
-        ellipse 70% 50% at 50% -10%,
-        rgba(250, 230, 165, 0.35) 0%,
-        rgba(229, 193, 88, 0.16) 32%,
-        rgba(10, 16, 32, 0.05) 60%,
-        transparent 78%
+        ellipse 80% 50% at 50% -12%,
+        rgba(235, 218, 185, 0.65) 0%,
+        rgba(248, 242, 230, 0.45) 45%,
+        transparent 75%
       ),
       radial-gradient(
-        ellipse 55% 45% at 4% 22%,
-        rgba(20, 40, 75, 0.38) 0%,
-        transparent 60%
+        ellipse 60% 40% at 95% 15%,
+        rgba(197, 160, 89, 0.16) 0%,
+        transparent 55%
       ),
       radial-gradient(
-        ellipse 55% 45% at 96% 28%,
-        rgba(18, 34, 64, 0.38) 0%,
-        transparent 60%
+        ellipse 60% 40% at 5% 25%,
+        rgba(122, 25, 38, 0.08) 0%,
+        transparent 55%
       ),
-      linear-gradient(180deg, #060912 0%, #080d1a 100%);
+      linear-gradient(180deg, #FAF7F2 0%, #F5EFEB 100%);
   }
 
-  /* Faint engineering grid, adds depth without noise. */
+  /* Faint Indian parchment grid */
   .bg-grid {
     background-image:
       linear-gradient(color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px),
@@ -271,71 +218,89 @@
   }
 
   .surface-panel {
-    background-color: rgba(12, 18, 34, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
+    background-color: #FFFFFF;
+    border: 1px solid rgba(197, 160, 89, 0.28);
+    box-shadow: 0 4px 20px -2px rgba(80, 50, 20, 0.04);
   }
 
   .text-gold {
+    color: var(--accent);
+  }
+
+  .text-maroon {
     color: var(--primary);
   }
 
-  .risk-lens {
-    position: absolute;
-    width: 76px;
-    height: 76px;
-    border-radius: 9999px;
-    border: 1.5px solid rgba(229, 193, 88, 0.76);
-    background: radial-gradient(circle, rgba(229, 193, 88, 0.25) 0%, rgba(229, 193, 88, 0.06) 55%, transparent 75%);
-    box-shadow: 0 0 24px rgba(229, 193, 88, 0.42), inset 0 0 14px rgba(229, 193, 88, 0.22);
-    pointer-events: none;
-  }
-
-  .gold-button-halo {
-    position: absolute;
-    width: 110px;
-    height: 110px;
-    left: 6px;
-    top: 50%;
-    transform: translateY(-50%);
-    border-radius: 9999px;
-    background: radial-gradient(circle, rgba(245, 220, 130, 0.58) 0%, rgba(229, 193, 88, 0.22) 48%, transparent 75%);
-    filter: blur(14px);
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  .btn-gold-primary {
-    background: linear-gradient(135deg, #f5dba0 0%, #e5c158 50%, #c99e3a 100%);
-    color: #070a13;
+  /* Supreme Court Crimson & Antique Gold Button */
+  .btn-gold-primary,
+  .btn-court-primary {
+    background: linear-gradient(135deg, #7A1926 0%, #57121B 100%);
+    color: #ffffff;
     font-weight: 600;
-    border-radius: 0.75rem;
-    box-shadow: 0 2px 14px rgba(229, 193, 88, 0.28);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 3px 10px rgba(122, 25, 38, 0.28);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .btn-gold-primary:hover {
-    filter: brightness(1.05);
-    box-shadow: 0 4px 22px rgba(229, 193, 88, 0.42);
+  .btn-gold-primary:hover,
+  .btn-court-primary:hover {
+    background: linear-gradient(135deg, #912230 0%, #6E1723 100%);
+    border-color: rgba(197, 160, 89, 0.8);
+    box-shadow: 0 4px 16px rgba(122, 25, 38, 0.4);
     transform: translateY(-1px);
   }
-  .btn-gold-primary:active {
+  .btn-gold-primary:active,
+  .btn-court-primary:active {
     transform: translateY(0);
   }
 
+  /* Burnished Brass Gold Action Button */
+  .btn-brass-gold {
+    background: linear-gradient(135deg, #C5A059 0%, #A68037 100%);
+    color: #1A1308;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(197, 160, 89, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.15s ease-in-out;
+  }
+  .btn-brass-gold:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 4px 14px rgba(197, 160, 89, 0.35);
+    transform: translateY(-1px);
+  }
+
+  /* Court Secondary Button with Brass Hairline */
   .btn-dark-secondary {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #e2e8f0;
-    font-weight: 500;
-    border-radius: 0.75rem;
+    background: #FFFFFF;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    color: #1E1719;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     backdrop-filter: blur(8px);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn-dark-secondary:hover {
-    background: rgba(255, 255, 255, 0.11);
-    border-color: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background: #F9F5EC;
+    border-color: rgba(197, 160, 89, 0.7);
+    color: #7A1926;
     transform: translateY(-1px);
+  }
+
+  .dark .btn-dark-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(197, 160, 89, 0.28);
+    color: #F0EAE1;
+  }
+  .dark .btn-dark-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .font-legal-title {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.03em;
   }
 }
 

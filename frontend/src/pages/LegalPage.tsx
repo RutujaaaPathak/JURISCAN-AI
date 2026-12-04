@@ -14,8 +14,17 @@ function LegalLayout({
 }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-      <p className="text-xs font-semibold tracking-[0.2em] text-[#c5a868] uppercase">Legal</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground">{title}</h1>
+      <div className="flex items-center gap-2 mb-3">
+        <img
+          src="/images/emblem-official-seal.jpg"
+          alt="Official Seal"
+          className="size-8 rounded object-cover border border-[#C5A059]/40 shadow-xs"
+        />
+        <p className="text-xs font-semibold tracking-[0.2em] text-[#7A1926] uppercase font-legal-title">
+          STATUTORY COMPLIANCE &amp; GOVERNANCE
+        </p>
+      </div>
+      <h1 className="font-legal-title text-3xl sm:text-4xl font-bold tracking-tight text-[#1A1416] dark:text-foreground">{title}</h1>
       <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{summary}</p>
       <p className="mt-4 text-sm text-muted-foreground">
         Placeholder values are marked in square brackets and must be confirmed before public launch.

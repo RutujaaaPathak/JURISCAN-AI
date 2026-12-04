@@ -9,7 +9,12 @@
     <meta name="theme-color" content="#101a2e" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="index, follow" />
 
-    <title>JurisScan-AI | Contract review and legal document analysis</title>
+    <!-- Google Fonts for Indian Legal & Constitutional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+    <title>JurisScan-AI | Indian Legal Contract Review & Risk Intelligence</title>
     <meta
       name="description"
       content="JurisScan-AI turns legal documents into structured clauses and explained, rule-based risk findings, with a severity, a reason and a suggested action for each one."
@@ -31,16 +36,12 @@
     />
 
     <script>
-      // Apply the saved theme before first paint to avoid a flash of the wrong
-      // theme. Kept inline and dependency-free on purpose.
       (function () {
         try {
-          var stored = window.localStorage.getItem("juriscan-theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var isDark = stored === "dark" || stored === null || (stored === "system" && prefersDark);
+          window.localStorage.removeItem("juriscan-theme");
           var root = document.documentElement;
-          root.classList.toggle("dark", isDark);
-          root.style.colorScheme = isDark ? "dark" : "light";
+          root.classList.remove("dark");
+          root.style.colorScheme = "light";
         } catch (error) {
           /* no-op */
         }

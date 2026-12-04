@@ -116,7 +116,7 @@ export function Navbar() {
   const authenticated = status === "authenticated" && user !== null
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#070b16]/75 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#C5A059]/25 bg-background/90 backdrop-blur-md shadow-xs">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
         <Brand />
 
