@@ -11,7 +11,12 @@ function Table({ className, ...props }: ComponentProps<"table">) {
 }
 
 function TableHeader({ className, ...props }: ComponentProps<"thead">) {
-  return <thead className={cn("[&_tr]:border-b", className)} {...props} />
+  return (
+    <thead
+      className={cn("bg-parchment/70 [&_tr]:border-b [&_tr]:border-brass/25 [&_tr]:hover:bg-transparent", className)}
+      {...props}
+    />
+  )
 }
 
 function TableBody({ className, ...props }: ComponentProps<"tbody">) {
@@ -21,7 +26,7 @@ function TableBody({ className, ...props }: ComponentProps<"tbody">) {
 function TableRow({ className, ...props }: ComponentProps<"tr">) {
   return (
     <tr
-      className={cn("border-b border-white/[0.06] transition-colors hover:bg-white/[0.04]", className)}
+      className={cn("border-b border-brass/15 transition-colors hover:bg-parchment/60", className)}
       {...props}
     />
   )
@@ -31,7 +36,7 @@ function TableHead({ className, ...props }: ComponentProps<"th">) {
   return (
     <th
       className={cn(
-        "h-10 px-3 text-left align-middle text-xs font-semibold uppercase tracking-wider text-muted-foreground/80",
+        "h-10 px-3 text-left align-middle text-[11px] font-semibold uppercase tracking-wider text-primary/75",
         className,
       )}
       {...props}

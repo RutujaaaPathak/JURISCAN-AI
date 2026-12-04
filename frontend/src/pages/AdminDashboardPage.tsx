@@ -20,6 +20,7 @@ export function AdminDashboardPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
+        eyebrow="Platform admin"
         title="Platform administration"
         description="Accounts, registration approvals and administrative activity."
         actions={

@@ -104,7 +104,7 @@ export function ActiveCallModal({ controller, caseTitle }: ActiveCallModalProps)
               <Button
                 variant="default"
                 size="lg"
-                className="flex items-center gap-2 rounded-full bg-emerald-600 px-6 text-white shadow-lg hover:bg-emerald-700"
+                className="flex items-center gap-2 rounded-full bg-emerald-600 bg-none px-6 text-white shadow-lg hover:bg-emerald-700"
                 disabled={isAccepting}
                 onClick={() => void acceptIncomingCall()}
               >

@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useRole } from "@/context/RoleContext"
 import { useAsync } from "@/hooks/useAsync"
 import { ApiError } from "@/lib/api"
@@ -165,17 +166,18 @@ export function CaseDetailPage() {
           </Link>
         </Button>
 
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">{detail.title}</h1>
+        <PageHeader
+          eyebrow="Case workspace"
+          title={<span className="break-words">{detail.title}</span>}
+          description={
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline">{caseCategoryLabel(detail.category)}</Badge>
               <UrgencyBadge value={detail.urgency} />
               <CaseStatusBadge status={detail.status} />
               <DecisionBadge decision={detail.my_decision} />
             </div>
-          </div>
-
+          }
+          actions={
           <div className="flex flex-wrap gap-2">
             {canAcceptOrDecline ? (
               <>
@@ -202,7 +204,8 @@ export function CaseDetailPage() {
               </Button>
             ) : null}
           </div>
-        </div>
+          }
+        />
       </div>
 
       {actionError ? (

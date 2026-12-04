@@ -1,5 +1,5 @@
 import { CalendarDays } from "lucide-react"
-import { Route, Routes } from "react-router-dom"
+import { Navigate, Route, Routes } from "react-router-dom"
 
 import { RequireAuth, RequireRole, RedirectIfAuthenticated } from "@/components/auth/guards"
 import { AuthProvider } from "@/context/AuthProvider"
@@ -107,6 +107,9 @@ function App() {
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="terms" element={<TermsPage />} />
             <Route path="invite/:token" element={<InvitationAcceptPage />} />
+            {/* Public "Advocate Directory" links from the landing page and footer.
+                The directory itself stays behind the existing auth + role guards. */}
+            <Route path="find-lawyer" element={<Navigate to="/dashboard/legal-help" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route

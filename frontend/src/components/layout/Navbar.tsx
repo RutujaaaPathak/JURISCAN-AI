@@ -4,7 +4,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom"
 import { cn } from "@/lib/utils"
 
 import { Brand } from "@/components/layout/Brand"
-import { ThemeToggle } from "@/components/layout/ThemeToggle"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/lib/auth"
@@ -49,9 +48,9 @@ function AccountMenu() {
         onClick={() => setOpen((value) => !value)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-lg border border-border py-1 pr-2.5 pl-1 text-sm transition-colors hover:bg-muted"
+        className="flex items-center gap-2 rounded-lg border border-brass/35 bg-card py-1 pr-2.5 pl-1 text-sm shadow-xs transition-colors hover:border-brass/60 hover:bg-parchment"
       >
-        <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-xs font-semibold text-primary">
+        <span className="flex size-7 items-center justify-center rounded-md border border-brass/40 bg-gradient-to-br from-maroon to-maroon-deep text-xs font-bold text-white">
           {initial}
         </span>
         <span className="max-w-[9rem] truncate">{label}</span>
@@ -66,7 +65,7 @@ function AccountMenu() {
           />
           <div
             role="menu"
-            className="absolute right-0 z-50 mt-2 w-60 rounded-xl border border-border bg-card p-2 shadow-lg"
+            className="absolute right-0 z-50 mt-2 w-60 rounded-xl border border-brass/35 bg-card p-2 shadow-lg"
           >
             <div className="px-2.5 py-2">
               <p className="truncate text-sm font-medium">{user.full_name ?? "Account"}</p>
@@ -75,7 +74,7 @@ function AccountMenu() {
                 {ROLE_META[user.role].label}
               </Badge>
             </div>
-            <div className="my-1 h-px bg-border" />
+            <div className="my-1 h-px bg-brass/20" />
             <button
               type="button"
               role="menuitem"
@@ -83,7 +82,7 @@ function AccountMenu() {
                 setOpen(false)
                 navigate(dashboardPathForRole(user.role))
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors hover:bg-muted"
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors hover:bg-ivory hover:text-primary"
             >
               <LayoutDashboard className="size-4" aria-hidden="true" />
               Dashboard
@@ -131,10 +130,10 @@ export function Navbar() {
                 key={link.label}
                 to={link.to}
                 className={cn(
-                  "text-sm transition-colors",
+                  "relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brass after:transition-transform",
                   isActive
-                    ? "font-medium text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "font-semibold text-primary after:scale-x-100"
+                    : "text-muted-foreground after:scale-x-0 hover:text-primary",
                 )}
               >
                 {link.label}
@@ -144,15 +143,13 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggle />
           {authenticated ? <AccountMenu /> : <AuthActions />}
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-border transition-colors hover:bg-muted"
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-brass/35 bg-card transition-colors hover:bg-ivory hover:text-primary"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
@@ -163,13 +160,13 @@ export function Navbar() {
       </div>
 
       {open ? (
-        <div className="border-t border-border md:hidden">
+        <div className="border-t border-brass/25 bg-background md:hidden">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6">
             {links.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="text-sm text-muted-foreground"
+                className="rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-ivory hover:text-primary"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
@@ -177,7 +174,7 @@ export function Navbar() {
             ))}
 
             {authenticated && user ? (
-              <div className="flex flex-col gap-3 border-t border-border pt-3">
+              <div className="flex flex-col gap-3 border-t border-brass/20 pt-3">
                 <div className="flex flex-col gap-0.5">
                   <span className="text-sm font-medium">{user.full_name ?? "Account"}</span>
                   <span className="text-xs text-muted-foreground">{user.email}</span>
@@ -205,7 +202,7 @@ export function Navbar() {
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center gap-3 border-t border-border pt-3">
+              <div className="flex items-center gap-3 border-t border-brass/20 pt-3">
                 <AuthActions onNavigate={() => setOpen(false)} />
               </div>
             )}

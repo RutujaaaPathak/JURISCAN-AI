@@ -6,6 +6,7 @@ import { CaseStatusBadge } from "@/components/cases/CaseBadges"
 import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/common/States"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useRole } from "@/context/RoleContext"
 import { useAsync } from "@/hooks/useAsync"
 import { getMyCases, listCases } from "@/lib/cases"
@@ -35,12 +36,11 @@ export function MessagesPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Messages</h1>
-        <p className="text-sm text-muted-foreground">
-          Conversations are private to the two parties on each matter.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Communication"
+        title="Messages"
+        description="Conversations are private to the two parties on each matter."
+      />
 
       <Card>
         <CardContent className="flex items-start gap-3 py-1 text-sm text-muted-foreground">

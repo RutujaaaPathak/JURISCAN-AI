@@ -12,7 +12,7 @@ import { ApiError } from "@/lib/api"
 import { useAuth } from "@/lib/auth"
 import { noticeFromQuery } from "@/lib/passwords"
 
-const FIELD = "bg-background/60 border-white/10 focus-visible:border-primary"
+const FIELD = "bg-background/60 border-brass/25 focus-visible:border-primary"
 
 /** Dedicated sign-in for the single platform administrator (username ADMIN). */
 export function AdminLoginPage() {
@@ -54,7 +54,7 @@ export function AdminLoginPage() {
         </Link>
       }
     >
-      <Card className="surface-panel rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+      <Card className="surface-panel rounded-2xl border border-brass/25 shadow-2xl backdrop-blur-xl">
         <CardContent className="pt-6">
           <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
             {notice ? (

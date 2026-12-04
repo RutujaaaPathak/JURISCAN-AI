@@ -24,7 +24,7 @@ export function QuickActions({ actions }: { actions: QuickAction[] }) {
             <Link
               key={action.label}
               to={action.to}
-              className="group flex items-start gap-3 rounded-xl border border-white/[0.08] bg-card/60 p-3.5 transition-all hover:border-amber-400/30 hover:bg-white/[0.03]"
+              className="group flex items-start gap-3 rounded-xl border border-brass/25 bg-card p-3.5 transition-all hover:border-brass/60 hover:bg-parchment"
             >
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
                 <Icon className="size-4" aria-hidden="true" />

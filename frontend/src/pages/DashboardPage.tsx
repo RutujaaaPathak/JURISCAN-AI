@@ -233,7 +233,7 @@ function ClientLegalActivity() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold tracking-tight">Legal matters</h2>
+        <h2 className="font-legal-title text-lg font-bold tracking-wide text-ink">Legal matters</h2>
         <Button asChild variant="ghost" size="sm">
           <Link to="/dashboard/legal-cases">
             View all
@@ -538,6 +538,7 @@ function IndividualDashboard() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
+        eyebrow={`${ROLE_META[role].label} workspace`}
         title="Dashboard"
         description={`${ROLE_META[role].label} workspace · Portfolio health across contracts, clauses and detected risk.`}
         actions={

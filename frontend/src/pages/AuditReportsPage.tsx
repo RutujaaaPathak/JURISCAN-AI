@@ -45,6 +45,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { useToast } from "@/components/ui/toast"
+import { PageHeader } from "@/components/layout/PageHeader"
 import {
   downloadAuditReportPdf,
   getAuditOverview,
@@ -188,17 +189,12 @@ export function AuditReportsPage() {
   )
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-6">
-      {/* Page Header */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl text-foreground">
-            Audit Reports
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Persisted legal compliance audits, detected clause risks, and verified contract histories.
-          </p>
-        </div>
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+      <PageHeader
+        eyebrow="Company workspace"
+        title="Audit Reports"
+        description="Persisted legal compliance audits, detected clause risks, and verified contract histories."
+        actions={
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
@@ -208,7 +204,7 @@ export function AuditReportsPage() {
               void fetchReports()
             }}
             disabled={loadingReports}
-            className="border-white/10 hover:border-primary/40"
+            className="border-brass/25 hover:border-primary/40"
           >
             <RefreshCw className={`size-3.5 mr-1.5 ${loadingReports ? "animate-spin" : ""}`} />
             Refresh
@@ -220,7 +216,8 @@ export function AuditReportsPage() {
             </Link>
           </Button>
         </div>
-      </div>
+        }
+      />
 
       {/* Engine Notice */}
       <Alert className="border-primary/20 bg-primary/5 py-3 text-xs text-muted-foreground">
@@ -278,7 +275,7 @@ export function AuditReportsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
+      <Card className="border-border/60 bg-card backdrop-blur-sm">
         <CardContent className="p-4">
           <div className="grid gap-3 md:grid-cols-12 items-end">
             <div className="md:col-span-4 flex flex-col gap-1.5">
@@ -469,7 +466,7 @@ export function AuditReportsPage() {
 
                         <TableCell className="hidden md:table-cell">
                           {report.safety_score !== null ? (
-                            <span className="text-xs font-mono font-medium text-emerald-400">
+                            <span className="text-xs font-mono font-medium text-emerald-700">
                               {report.safety_score}/100
                             </span>
                           ) : (
@@ -481,7 +478,7 @@ export function AuditReportsPage() {
                           <div className="text-xs">
                             <span className="font-semibold text-foreground">{report.finding_count}</span>
                             {report.high_risk_count > 0 && (
-                              <span className="ml-1 text-red-400 font-medium">
+                              <span className="ml-1 text-red-700 font-medium">
                                 ({report.high_risk_count} critical/high)
                               </span>
                             )}
@@ -493,7 +490,7 @@ export function AuditReportsPage() {
                             const status = report.report_status.toUpperCase()
                             if (status === "READY" || status === "COMPLETED") {
                               return (
-                                <Badge className="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-medium flex items-center gap-1 w-fit">
+                                <Badge className="bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 text-[11px] font-medium flex items-center gap-1 w-fit">
                                   <CheckCircle2 className="size-3" />
                                   Completed
                                 </Badge>
@@ -509,14 +506,14 @@ export function AuditReportsPage() {
                             }
                             if (status === "PENDING" || status === "PROCESSING") {
                               return (
-                                <Badge variant="secondary" className="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-medium flex items-center gap-1 w-fit">
+                                <Badge variant="secondary" className="bg-amber-500/15 text-amber-800 border border-amber-500/30 text-[11px] font-medium flex items-center gap-1 w-fit">
                                   <Clock className="size-3 animate-spin" />
                                   Processing
                                 </Badge>
                               )
                             }
                             return (
-                              <Badge variant="outline" className="text-muted-foreground border-white/10 text-[11px] font-medium flex items-center gap-1 w-fit">
+                              <Badge variant="outline" className="text-muted-foreground border-brass/25 text-[11px] font-medium flex items-center gap-1 w-fit">
                                 <FileText className="size-3" />
                                 Uploaded
                               </Badge>
@@ -544,7 +541,7 @@ export function AuditReportsPage() {
                               variant="outline"
                               size="sm"
                               onClick={() => void openReportDetail(report.document_id)}
-                              className="h-8 text-xs px-2.5 border-white/10 hover:border-primary/40 hover:text-primary"
+                              className="h-8 text-xs px-2.5 border-brass/25 hover:border-primary/40 hover:text-primary"
                             >
                               <Eye className="size-3.5 mr-1" />
                               Details
@@ -635,7 +632,7 @@ export function AuditReportsPage() {
                 </div>
                 <div>
                   <p className="text-[11px] font-medium text-muted-foreground uppercase">Safety Score</p>
-                  <p className="text-lg font-bold text-emerald-400">
+                  <p className="text-lg font-bold text-emerald-700">
                     {detailData.safety_score ?? "—"}/100
                   </p>
                 </div>
@@ -662,7 +659,7 @@ export function AuditReportsPage() {
               )}
 
               {/* Engine Transparency Notice */}
-              <div className="text-[11px] text-muted-foreground/80 rounded-md border border-white/5 bg-background/30 p-2.5">
+              <div className="text-[11px] text-muted-foreground/80 rounded-md border border-brass/25 bg-background/30 p-2.5">
                 <span className="font-semibold text-foreground/90">Explainable Baseline:</span> This audit was
                 conducted using deterministic pattern-matching rules for contract risks (arbitration clauses,
                 unilateral termination, indemnification liabilities, confidentiality overbreadth). No
@@ -686,7 +683,7 @@ export function AuditReportsPage() {
                   detailData.findings.map((finding) => (
                     <div
                       key={finding.id}
-                      className="rounded-lg border border-border/60 bg-card/60 p-4 flex flex-col gap-2.5"
+                      className="rounded-lg border border-border/60 bg-card p-4 flex flex-col gap-2.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -713,7 +710,7 @@ export function AuditReportsPage() {
 
                       {finding.citation && (
                         <div className="rounded bg-background/50 border border-border/40 px-2.5 py-1.5 text-xs">
-                          <span className="font-semibold text-amber-400/90 mr-1.5">Legal Reference:</span>
+                          <span className="font-semibold text-amber-700/90 mr-1.5">Legal Reference:</span>
                           <span className="text-foreground/80">{finding.citation}</span>
                         </div>
                       )}

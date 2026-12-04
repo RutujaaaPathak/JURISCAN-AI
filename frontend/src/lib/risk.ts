@@ -16,8 +16,8 @@ export const RISK_META: Record<RiskLevel, RiskMeta> = {
     label: "Low",
     order: 0,
     badge:
-      "border-emerald-500/25 bg-emerald-500/10 text-emerald-400",
-    dot: "bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]",
+      "border-emerald-600/30 bg-emerald-50 text-emerald-800",
+    dot: "bg-emerald-600 ring-2 ring-emerald-600/15",
     bar: "bg-emerald-500",
     hex: "#10b981",
   },
@@ -25,8 +25,8 @@ export const RISK_META: Record<RiskLevel, RiskMeta> = {
     label: "Medium",
     order: 1,
     badge:
-      "border-amber-500/25 bg-amber-500/10 text-amber-300",
-    dot: "bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.7)]",
+      "border-amber-500/35 bg-amber-50 text-amber-800",
+    dot: "bg-amber-500 ring-2 ring-amber-500/20",
     bar: "bg-amber-500",
     hex: "#f59e0b",
   },
@@ -34,8 +34,8 @@ export const RISK_META: Record<RiskLevel, RiskMeta> = {
     label: "High",
     order: 2,
     badge:
-      "border-orange-500/25 bg-orange-500/10 text-orange-300",
-    dot: "bg-orange-400 shadow-[0_0_6px_rgba(251,146,60,0.7)]",
+      "border-orange-500/35 bg-orange-50 text-orange-800",
+    dot: "bg-orange-500 ring-2 ring-orange-500/20",
     bar: "bg-orange-500",
     hex: "#f97316",
   },
@@ -43,8 +43,8 @@ export const RISK_META: Record<RiskLevel, RiskMeta> = {
     label: "Critical",
     order: 3,
     badge:
-      "border-rose-500/25 bg-rose-500/10 text-rose-300",
-    dot: "bg-rose-400 shadow-[0_0_6px_rgba(251,113,133,0.7)]",
+      "border-rose-600/35 bg-rose-50 text-rose-800",
+    dot: "bg-rose-600 ring-2 ring-rose-600/15",
     bar: "bg-rose-500",
     hex: "#f43f5e",
   },

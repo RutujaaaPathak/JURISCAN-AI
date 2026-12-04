@@ -39,6 +39,7 @@ export function AdminRegistrationsPage() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
       <PageHeader
+        eyebrow="Platform admin"
         title="Registration requests"
         description="New lawyer and company accounts can only use their workspace once approved."
       />

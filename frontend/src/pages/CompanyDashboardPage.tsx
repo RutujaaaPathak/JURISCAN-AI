@@ -332,6 +332,7 @@ export function CompanyDashboardPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
+        eyebrow="Company workspace"
         title="Company overview"
         description="Contract portfolio health across uploads, analyses and detected risk."
         actions={

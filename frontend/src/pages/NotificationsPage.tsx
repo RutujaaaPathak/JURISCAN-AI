@@ -15,6 +15,7 @@ import { Link } from "react-router-dom"
 import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/common/States"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAsync } from "@/hooks/useAsync"
 import { getNotifications } from "@/lib/caseWorkspace"
 import { formatDateTime } from "@/lib/format"
@@ -46,14 +47,13 @@ export function NotificationsPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Notifications</h1>
-        <p className="text-sm text-muted-foreground">
-          Case updates derived from your own matters and unread messages.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Communication"
+        title="Notifications"
+        description="Case updates derived from your own matters and unread messages."
+      />
 
-      <p className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+      <p className="rounded-lg border border-brass/30 bg-ivory/60 p-3 text-xs text-muted-foreground">
         These updates are generated on request from your case activity. They are not pushed or
         emailed, and there is no mark-as-read state.
       </p>

@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAsync } from "@/hooks/useAsync"
 import { ApiError } from "@/lib/api"
 import { getLawyerProfile, updateLawyerProfile } from "@/lib/cases"
@@ -123,19 +124,16 @@ export function LawyerProfilePage() {
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Lawyer profile</h1>
-          <p className="text-sm text-muted-foreground">
-            Practice details clients see when you accept their cases.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
+      <PageHeader
+        eyebrow="Practice"
+        title="Lawyer profile"
+        description="Practice details clients see when you accept their cases."
+        actions={
           <Badge variant={profile.profile_complete ? "success" : "outline"}>
             {profile.profile_complete ? "Profile complete" : "Profile incomplete"}
           </Badge>
-        </div>
-      </div>
+        }
+      />
 
       {error ? (
         <Alert variant="destructive">

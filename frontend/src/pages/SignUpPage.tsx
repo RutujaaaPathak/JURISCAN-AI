@@ -65,7 +65,7 @@ export function SignUpPage() {
         {OPTIONS.map((option) => {
           const Icon = option.icon
           return (
-            <Card key={option.role} className="surface-panel flex flex-col rounded-2xl border border-white/10 shadow-xl hover:border-amber-400/25 transition-all">
+            <Card key={option.role} className="surface-panel flex flex-col rounded-2xl border border-brass/25 shadow-xl hover:border-brass/60 transition-all">
               <CardContent className="flex flex-1 flex-col gap-4 pt-6">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
                   <Icon className="size-5" aria-hidden="true" />

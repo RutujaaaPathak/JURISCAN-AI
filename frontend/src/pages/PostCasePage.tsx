@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useRole } from "@/context/RoleContext"
 import { useAsync } from "@/hooks/useAsync"
 import { ApiError } from "@/lib/api"
@@ -151,7 +152,7 @@ export function PostCasePage() {
             <span className="flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
               <CheckCircle2 className="size-6" aria-hidden="true" />
             </span>
-            <h1 className="text-xl font-semibold">Case submitted</h1>
+            <h1 className="font-legal-title text-xl font-bold text-ink">Case submitted</h1>
             <p className="max-w-md text-sm text-muted-foreground">
               “{created.title}” is now open and visible to eligible lawyers. You will see it under
               My Legal Cases, where lawyer responses and the assigned lawyer will appear.
@@ -186,15 +187,14 @@ export function PostCasePage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Post a case</h1>
-        <p className="text-sm text-muted-foreground">
-          Describe your legal matter so eligible lawyers can review it and respond.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Cases"
+        title="Post a case"
+        description="Describe your legal matter so eligible lawyers can review it and respond."
+      />
 
       {role !== "individual" && role !== "company" ? (
-        <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+        <div className="rounded-lg border border-brass/30 bg-ivory/60 p-3 text-xs text-muted-foreground">
           Note: you are previewing as “{role}”. Cases are posted to your own workspace account.
         </div>
       ) : null}

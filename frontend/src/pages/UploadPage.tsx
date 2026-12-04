@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { useToast } from "@/components/ui/toast"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { ApiError } from "@/lib/api"
 import { DOCUMENTS_CHANGED_EVENT, uploadDocument } from "@/lib/documents"
 import type { DocumentDetail, DuplicateDocumentDetails } from "@/lib/types"
@@ -343,30 +344,14 @@ export function UploadPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-      {/* Indian Contract Risk Diligence Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#C5A059]/30 bg-gradient-to-r from-white via-[#FAF5EA] to-[#F5EFEB] dark:from-card dark:to-muted/30 p-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex-1 space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/15 px-3 py-0.5 text-xs font-semibold text-[#7A1926] dark:text-[#D4AF37]">
-              <img src="/images/emblem-ashoka-transparent.png" alt="Emblem" className="size-3.5 object-contain" />
-              <span>STATUTORY AUDIT ENGINE · ICA 1872</span>
-            </div>
-            <h1 className="font-legal-title text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1416] dark:text-foreground">
-              Indian Contract Risk Analysis &amp; Diligence
-            </h1>
-            <p className="text-sm text-[#524648] dark:text-muted-foreground max-w-2xl">
-              Upload commercial agreements, leases, or MSAs. Our deterministic rule engine segments clauses, benchmarks against the Indian Contract Act 1872 &amp; Arbitration Act 1996, and provides explainable legal findings.
-            </p>
-          </div>
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
-            <img
-              src="/images/gavel-open-treatise.jpg"
-              alt="Judicial Gavel & Treatise"
-              className="h-24 w-36 rounded-xl object-cover border border-[#C5A059]/40 shadow-xs"
-            />
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="STATUTORY AUDIT ENGINE · ICA 1872"
+        title="Indian Contract Risk Analysis & Diligence"
+        description="Upload commercial agreements, leases, or MSAs. Our deterministic rule engine segments clauses, benchmarks against the Indian Contract Act 1872 & Arbitration Act 1996, and provides explainable legal findings."
+        images={[
+          { src: "/images/gavel-open-treatise.jpg", alt: "Judicial Gavel & Treatise", className: "h-24 w-36" },
+        ]}
+      />
 
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="flex min-w-0 flex-col gap-4">

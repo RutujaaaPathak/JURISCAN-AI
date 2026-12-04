@@ -59,10 +59,26 @@
   --sidebar-border: rgba(197, 160, 89, 0.25);
   --sidebar-ring: oklch(0.40 0.16 22);
 
+  /* Named palette from the redesign, shared by every dashboard component */
+  --brass: #C5A059;        /* burnished brass hairlines, eyebrows, accents */
+  --maroon: #7A1926;       /* Supreme Court crimson (same as --primary) */
+  --maroon-deep: #57121B;  /* gradient end / pressed state */
+  --parchment: #FAF5EA;    /* page wash behind white cards */
+  --parchment-deep: #F5EFEB;
+  --ivory: #FAF0E1;        /* icon-chip fill */
+  --ink: #1A1416;          /* heading ink */
+
   color-scheme: light;
 }
 
 @theme inline {
+  --color-brass: var(--brass);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-parchment: var(--parchment);
+  --color-parchment-deep: var(--parchment-deep);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

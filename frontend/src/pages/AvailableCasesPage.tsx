@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAsync } from "@/hooks/useAsync"
 import { listCases } from "@/lib/cases"
 import { CASE_CATEGORY_OPTIONS, CASE_SORT_OPTIONS, CASE_URGENCY_OPTIONS } from "@/lib/caseFilters"
@@ -35,13 +36,11 @@ export function AvailableCasesPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Available cases</h1>
-        <p className="text-sm text-muted-foreground">
-          Open matters posted by clients. Accept one to take it on, or request more information
-          before deciding.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Cases"
+        title="Available cases"
+        description="Open matters posted by clients. Accept one to take it on, or request more information before deciding."
+      />
 
       <Card>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

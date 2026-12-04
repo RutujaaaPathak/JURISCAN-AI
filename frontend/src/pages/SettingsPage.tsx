@@ -10,6 +10,7 @@ import { Select } from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
 import { useToast } from "@/components/ui/toast"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { ApiError } from "@/lib/api"
 import { useAuth } from "@/lib/auth"
 import {
@@ -121,12 +122,11 @@ export function SettingsPage() {
   )
 
   const heading = (
-    <div className="flex flex-col gap-1">
-      <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-      <p className="text-sm text-muted-foreground">
-        Manage your profile, analysis and notification preferences.
-      </p>
-    </div>
+    <PageHeader
+      eyebrow="Account"
+      title="Settings"
+      description="Manage your profile, analysis and notification preferences."
+    />
   )
 
   // Available to every role, independent of whether preferences loaded.

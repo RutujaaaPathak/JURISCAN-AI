@@ -23,7 +23,7 @@ export function AuthLayout({
       />
       <div className={cn("relative w-full", wide ? "max-w-2xl" : "max-w-md")}>
         <div className="flex flex-col gap-2 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+          <h1 className="font-legal-title text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h1>
           {description ? (
             <p className="text-sm text-muted-foreground">{description}</p>
           ) : null}

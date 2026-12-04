@@ -20,7 +20,7 @@ export function ForcedPasswordChangePage() {
       title="Set a new password"
       description="This account uses an initial password. Choose a new one to continue."
     >
-      <Card className="surface-panel rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+      <Card className="surface-panel rounded-2xl border border-brass/25 shadow-2xl backdrop-blur-xl">
         <CardContent className="flex flex-col gap-4 pt-6">
           <Alert variant="warning">
             <KeyRound className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function PendingApprovalPage() {
           : `A platform administrator reviews every new ${kind} account before it can be used.`
       }
     >
-      <Card className="surface-panel rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+      <Card className="surface-panel rounded-2xl border border-brass/25 shadow-2xl backdrop-blur-xl">
         <CardContent className="flex flex-col gap-4 pt-6">
           <Alert variant={rejected ? "destructive" : "info"}>
             {rejected ? (
