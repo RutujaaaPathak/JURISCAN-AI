@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react"
 
 import { EmptyState } from "@/components/common/States"
 import { Card, CardContent } from "@/components/ui/card"
+import { PageHeader } from "@/components/layout/PageHeader"
 
 export function PlaceholderPage({
   title,
@@ -21,10 +22,7 @@ export function PlaceholderPage({
 }) {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="text-sm text-muted-foreground">{description}</p>
-      </div>
+      <PageHeader title={title} description={description} />
 
       <Card>
         <CardContent className="flex items-start gap-3 py-1 text-sm text-muted-foreground">

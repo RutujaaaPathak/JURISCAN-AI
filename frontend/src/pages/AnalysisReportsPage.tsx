@@ -8,6 +8,7 @@ import { StatCard } from "@/components/dashboard/StatCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { PageHeader } from "@/components/layout/PageHeader"
 import {
   Table,
   TableBody,
@@ -37,23 +38,22 @@ export function AnalysisReportsPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Analysis reports</h1>
-          <p className="text-sm text-muted-foreground">
-            Completed analyses with their risk score, findings and detected issues.
-          </p>
-        </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => void refresh()}
-          disabled={state.phase === "loading"}
-        >
-          <RefreshCw className="size-4" aria-hidden="true" />
-          Refresh
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Documents"
+        title="Analysis reports"
+        description="Completed analyses with their risk score, findings and detected issues."
+        actions={
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => void refresh()}
+            disabled={state.phase === "loading"}
+          >
+            <RefreshCw className="size-4" aria-hidden="true" />
+            Refresh
+          </Button>
+        }
+      />
 
       {state.phase === "ok" && reports.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-3">

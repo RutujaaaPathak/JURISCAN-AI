@@ -166,7 +166,7 @@ export function RegisterPage() {
         </>
       }
     >
-      <Card className="surface-panel rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+      <Card className="surface-panel rounded-2xl border border-brass/25 shadow-2xl backdrop-blur-xl">
         <CardContent className="pt-6">
           <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
             {error ? (

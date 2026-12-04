@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAsync } from "@/hooks/useAsync"
 import { CASE_CATEGORY_OPTIONS, caseCategoryLabel } from "@/lib/caseFilters"
 import {
@@ -131,35 +132,15 @@ export function FindLawyerPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      {/* High Court & Corporate Advocate Directory Header */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#C5A059]/30 bg-gradient-to-r from-white via-[#FAF5EA] to-[#F5EFEB] dark:from-card dark:to-muted/30 p-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex-1 space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A059]/40 bg-[#C5A059]/15 px-3 py-0.5 text-xs font-semibold text-[#7A1926] dark:text-[#D4AF37]">
-              <img src="/images/emblem-ashoka-transparent.png" alt="Emblem" className="size-3.5 object-contain" />
-              <span>HIGH COURT &amp; CORPORATE ADVOCATE DIRECTORY</span>
-            </div>
-            <h1 className="font-legal-title text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1416] dark:text-foreground">
-              Empanelled Legal Practitioners of Bharat
-            </h1>
-            <p className="text-sm text-[#524648] dark:text-muted-foreground max-w-2xl">
-              Consult enrolled advocates across High Courts, NCLT benches, and arbitral tribunals specializing in commercial contracts, Section 27 disputes, and corporate diligence.
-            </p>
-          </div>
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
-            <img
-              src="/images/ashoka-pillar-sky.jpg"
-              alt="Ashoka Pillar"
-              className="h-24 w-20 rounded-xl object-cover border border-[#C5A059]/40 shadow-xs"
-            />
-            <img
-              src="/images/scales-legal-books.jpg"
-              alt="Scales and Law Books"
-              className="h-24 w-20 rounded-xl object-cover border border-[#C5A059]/40 shadow-xs"
-            />
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="HIGH COURT & CORPORATE ADVOCATE DIRECTORY"
+        title="Empanelled Legal Practitioners of Bharat"
+        description="Consult enrolled advocates across High Courts, NCLT benches, and arbitral tribunals specializing in commercial contracts, Section 27 disputes, and corporate diligence."
+        images={[
+          { src: "/images/ashoka-pillar-sky.jpg", alt: "Ashoka Pillar" },
+          { src: "/images/scales-legal-books.jpg", alt: "Scales and Law Books" },
+        ]}
+      />
 
       <Card>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

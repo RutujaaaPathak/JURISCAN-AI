@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useToast } from "@/components/ui/toast"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAsync } from "@/hooks/useAsync"
 import { downloadAnalysisReport, downloadBlob, getDocument } from "@/lib/documents"
 import { ApiError } from "@/lib/api"
@@ -110,36 +111,32 @@ function DetailBody({ doc }: { doc: DocumentDetail }) {
   const level = toRiskLevel(doc.risk_level) ?? riskLevelFromScoreOrNull(doc.risk_score)
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <Button asChild variant="ghost" size="sm" className="w-fit">
-        <Link to="/dashboard/documents">
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to documents
-        </Link>
-      </Button>
-
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight">{doc.title}</h1>
+    <div className="flex w-full flex-col gap-6">
+      <PageHeader
+        eyebrow="Analysis report"
+        title={<span className="break-words">{doc.title}</span>}
+        description={
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline">{formatFileType(doc.file_type)}</Badge>
             <StatusBadge status={doc.status} />
             {analysis ? <Badge variant="secondary">{analysis.model_name}</Badge> : null}
             <span className="font-mono text-xs text-muted-foreground">#{doc.id}</span>
           </div>
-        </div>
-        <Button variant="outline" size="sm" onClick={() => void handleExport()} disabled={exporting}>
-          {exporting ? (
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <Download className="size-4" aria-hidden="true" />
-          )}
-          Export report
-        </Button>
-      </div>
+        }
+        actions={
+          <Button variant="outline" size="sm" onClick={() => void handleExport()} disabled={exporting}>
+            {exporting ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Download className="size-4" aria-hidden="true" />
+            )}
+            Export report
+          </Button>
+        }
+      />
 
       {analysis?.summary ? (
-        <div className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+        <div className="rounded-xl border border-brass/30 bg-card px-4 py-3 text-sm leading-relaxed text-muted-foreground shadow-xs">
           {analysis.summary}
         </div>
       ) : null}

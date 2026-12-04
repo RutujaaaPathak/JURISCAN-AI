@@ -46,6 +46,7 @@ import {
 } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useToast } from "@/components/ui/toast"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAuth } from "@/lib/auth"
 import type { CompanyRole } from "@/lib/auth"
 import {
@@ -249,33 +250,29 @@ export function TeamManagementPage() {
   const filteredMembers = filterTeamMembers(members, search, roleFilter)
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-6">
-      {/* Header */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl text-foreground">
-              Team Management
-            </h1>
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+      <PageHeader
+        eyebrow="Company workspace"
+        title="Team Management"
+        description={
+          <div className="flex flex-col gap-2">
             {overview?.company.name && (
-              <Badge variant="outline" className="border-primary/30 text-primary">
+              <Badge variant="outline" className="w-fit border-primary/30 text-primary">
                 <Building2 className="size-3 mr-1" />
                 {overview.company.name}
               </Badge>
             )}
+            <p>Manage your company workspace members, team permissions, and single-use invitations.</p>
           </div>
-          <p className="text-sm text-muted-foreground mt-1">
-            Manage your company workspace members, team permissions, and single-use invitations.
-          </p>
-        </div>
-
+        }
+        actions={
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => void loadData()}
             disabled={loadingMembers}
-            className="border-white/10 hover:border-primary/40"
+            className="border-brass/25 hover:border-primary/40"
           >
             <RefreshCw className={`size-3.5 mr-1.5 ${loadingMembers ? "animate-spin" : ""}`} />
             Refresh
@@ -295,12 +292,13 @@ export function TeamManagementPage() {
             </Button>
           )}
         </div>
-      </div>
+        }
+      />
 
       {/* Role Notice */}
       {!isCompanyAdmin && (
-        <Alert className="border-amber-500/20 bg-amber-500/5 py-3 text-xs text-amber-300">
-          <AlertCircle className="size-4 text-amber-400" />
+        <Alert className="border-amber-500/20 bg-amber-500/5 py-3 text-xs text-amber-800">
+          <AlertCircle className="size-4 text-amber-700" />
           <AlertTitle className="text-xs font-semibold">Read-Only View</AlertTitle>
           <AlertDescription className="text-xs">
             You are logged in with the <span className="font-semibold">{formatCompanyRole(user?.company_role)}</span> role.
@@ -353,7 +351,7 @@ export function TeamManagementPage() {
         {/* Tab 1: Members */}
         <TabsContent value="members" className="mt-4 flex flex-col gap-4">
           {/* Search & Filter */}
-          <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
+          <Card className="border-border/60 bg-card backdrop-blur-sm">
             <CardContent className="p-3.5 flex flex-wrap items-center justify-between gap-3">
               <div className="relative flex-1 min-w-[240px]">
                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
@@ -469,7 +467,7 @@ export function TeamManagementPage() {
                                 variant={member.account_status === "ACTIVE" ? "outline" : "secondary"}
                                 className={`text-[10px] ${
                                   member.account_status === "ACTIVE"
-                                    ? "text-emerald-400 border-emerald-500/30 bg-emerald-500/5"
+                                    ? "text-emerald-700 border-emerald-500/30 bg-emerald-500/5"
                                     : "text-muted-foreground"
                                 }`}
                               >
@@ -491,7 +489,7 @@ export function TeamManagementPage() {
                                       setRoleModalMember(member)
                                       setTargetRole(member.company_role)
                                     }}
-                                    className="h-8 text-xs border-white/10 hover:border-primary/40"
+                                    className="h-8 text-xs border-brass/25 hover:border-primary/40"
                                   >
                                     <UserCog className="size-3.5 mr-1" />
                                     Change Role
@@ -500,7 +498,7 @@ export function TeamManagementPage() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={() => setRemoveModalMember(member)}
-                                    className="h-8 text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                                    className="h-8 text-xs text-red-700 hover:text-red-800 hover:bg-red-500/10"
                                     title="Remove member"
                                   >
                                     <Trash2 className="size-3.5" />
@@ -593,7 +591,7 @@ export function TeamManagementPage() {
                               }
                               className={`text-[10px] ${
                                 inv.status === "ACCEPTED"
-                                  ? "text-emerald-400 border-emerald-500/30"
+                                  ? "text-emerald-700 border-emerald-500/30"
                                   : inv.status === "REVOKED" || inv.status === "EXPIRED"
                                     ? "text-muted-foreground"
                                     : ""
@@ -618,7 +616,7 @@ export function TeamManagementPage() {
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => setRevokeTargetInvitation(inv)}
-                                  className="h-7 text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                                  className="h-7 text-xs text-red-700 hover:text-red-800 hover:bg-red-500/10"
                                 >
                                   Revoke
                                 </Button>
@@ -650,8 +648,8 @@ export function TeamManagementPage() {
 
           {inviteResult ? (
             <div className="flex flex-col gap-4 py-3">
-              <Alert className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
-                <CheckCircle2 className="size-4 text-emerald-400" />
+              <Alert className="border-emerald-500/30 bg-emerald-500/10 text-emerald-800">
+                <CheckCircle2 className="size-4 text-emerald-700" />
                 <AlertTitle className="text-xs font-semibold">Invitation Generated</AlertTitle>
                 <AlertDescription className="text-xs">
                   A secure, single-use token was minted for{" "}
@@ -682,7 +680,7 @@ export function TeamManagementPage() {
                       onClick={() => copyToClipboard(inviteResult.development_accept_url!)}
                       className="h-8 shrink-0 text-xs"
                     >
-                      {copiedLink ? <Check className="size-3.5 text-emerald-400 mr-1" /> : <Copy className="size-3.5 mr-1" />}
+                      {copiedLink ? <Check className="size-3.5 text-emerald-700 mr-1" /> : <Copy className="size-3.5 mr-1" />}
                       {copiedLink ? "Copied" : "Copy Link"}
                     </Button>
                   </div>
@@ -783,8 +781,8 @@ export function TeamManagementPage() {
             </div>
 
             {roleModalMember?.company_role === "COMPANY_ADMIN" && targetRole !== "COMPANY_ADMIN" && (
-              <Alert className="border-amber-500/30 bg-amber-500/10 text-amber-300 py-2.5">
-                <AlertTriangle className="size-4 text-amber-400" />
+              <Alert className="border-amber-500/30 bg-amber-500/10 text-amber-800 py-2.5">
+                <AlertTriangle className="size-4 text-amber-700" />
                 <AlertTitle className="text-xs font-semibold">Demoting Administrator</AlertTitle>
                 <AlertDescription className="text-xs">
                   Ensure at least one other active Company Admin remains. The system prevents removing the last admin.
@@ -819,7 +817,7 @@ export function TeamManagementPage() {
       <Dialog open={removeModalMember !== null} onOpenChange={(open) => !open && setRemoveModalMember(null)}>
         <DialogContent className="max-w-md bg-card border-border/80">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-red-400 flex items-center gap-2">
+            <DialogTitle className="text-lg font-semibold text-red-700 flex items-center gap-2">
               <AlertTriangle className="size-5" />
               Remove Member
             </DialogTitle>

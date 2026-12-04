@@ -17,7 +17,7 @@ import {
   passwordProblem,
 } from "@/lib/passwords"
 
-const FIELD = "bg-background/60 border-white/10 focus-visible:border-primary"
+const FIELD = "bg-background/60 border-brass/25 focus-visible:border-primary"
 
 /** Two steps: request a 6-digit code by email, then set a new password. */
 export function ForgotPasswordPage() {
@@ -92,7 +92,7 @@ export function ForgotPasswordPage() {
         </>
       }
     >
-      <Card className="surface-panel rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+      <Card className="surface-panel rounded-2xl border border-brass/25 shadow-2xl backdrop-blur-xl">
         <CardContent className="pt-6">
           {error ? (
             <Alert variant="destructive" className="mb-4">

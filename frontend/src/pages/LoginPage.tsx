@@ -62,7 +62,7 @@ export function LoginPage() {
         </div>
       }
     >
-      <Card className="surface-panel rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+      <Card className="surface-panel rounded-2xl border border-brass/25 shadow-2xl backdrop-blur-xl">
         <CardContent className="pt-6">
           <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
             {notice && !error ? (
@@ -86,7 +86,7 @@ export function LoginPage() {
                 required
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="bg-background/60 border-white/10 focus-visible:border-primary"
+                className="bg-background/60 border-brass/25 focus-visible:border-primary"
               />
             </div>
 
@@ -104,7 +104,7 @@ export function LoginPage() {
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="bg-background/60 border-white/10 focus-visible:border-primary"
+                className="bg-background/60 border-brass/25 focus-visible:border-primary"
               />
             </div>
 

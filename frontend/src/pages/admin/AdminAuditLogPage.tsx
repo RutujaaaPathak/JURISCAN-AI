@@ -27,7 +27,7 @@ export function AdminAuditLogPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <PageHeader title="Audit log" description="Every administrative action, newest first." />
+      <PageHeader eyebrow="Platform admin" title="Audit log" description="Every administrative action, newest first." />
 
       {state.phase === "error" ? (
         <ErrorState description={state.error ?? undefined} onRetry={refresh} />

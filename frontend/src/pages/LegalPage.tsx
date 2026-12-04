@@ -30,7 +30,7 @@ function LegalLayout({
         Placeholder values are marked in square brackets and must be confirmed before public launch.
       </p>
       <div className="mt-10 flex flex-col gap-8">{children}</div>
-      <div className="mt-12 border-t border-white/[0.08] pt-8">
+      <div className="mt-12 border-t border-brass/25 pt-8">
         <Button asChild variant="outline" className="btn-dark-secondary">
           <Link to="/">Back to home</Link>
         </Button>
@@ -42,7 +42,7 @@ function LegalLayout({
 function Section({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-semibold tracking-tight">{heading}</h2>
+      <h2 className="font-legal-title text-xl font-bold tracking-tight text-ink">{heading}</h2>
       <div className="flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
         {children}
       </div>

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAsync } from "@/hooks/useAsync"
 import { listCases } from "@/lib/cases"
 import { caseCategoryLabel } from "@/lib/caseFilters"
@@ -96,17 +97,16 @@ export function MyLegalCasesPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight">My legal cases</h1>
-          <p className="text-sm text-muted-foreground">
-            Every matter you have posted, its status, lawyer responses and assigned lawyer.
-          </p>
-        </div>
-        <Button asChild>
-          <Link to="/dashboard/post-case">Post a case</Link>
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow="Cases"
+        title="My legal cases"
+        description="Every matter you have posted, its status, lawyer responses and assigned lawyer."
+        actions={
+          <Button asChild>
+            <Link to="/dashboard/post-case">Post a case</Link>
+          </Button>
+        }
+      />
 
       {loading ? (
         <LoadingSkeleton rows={6} />

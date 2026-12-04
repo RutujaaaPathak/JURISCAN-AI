@@ -7,6 +7,7 @@ import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/common/Sta
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { PageHeader } from "@/components/layout/PageHeader"
 import { useAsync } from "@/hooks/useAsync"
 import { getMyCases } from "@/lib/cases"
 import type { CaseSummary } from "@/lib/types"
@@ -59,12 +60,11 @@ export function MyCasesPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">My cases</h1>
-        <p className="text-sm text-muted-foreground">
-          Everything you have accepted, completed, declined or are waiting on information for.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Cases"
+        title="My cases"
+        description="Everything you have accepted, completed, declined or are waiting on information for."
+      />
 
       {loading ? (
         <LoadingSkeleton rows={6} />

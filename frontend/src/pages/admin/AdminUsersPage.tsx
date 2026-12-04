@@ -50,7 +50,7 @@ export function AdminUsersPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <PageHeader title="Users" description="Every registered account on the platform." />
+      <PageHeader eyebrow="Platform admin" title="Users" description="Every registered account on the platform." />
 
       <Card>
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

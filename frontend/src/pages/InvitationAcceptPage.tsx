@@ -154,8 +154,8 @@ export function InvitationAcceptPage() {
               </div>
 
               {preview.status !== "PENDING" || preview.is_expired ? (
-                <Alert className="border-red-500/30 bg-red-500/10 text-red-300">
-                  <AlertCircle className="size-4 text-red-400" />
+                <Alert className="border-red-500/30 bg-red-500/10 text-red-800">
+                  <AlertCircle className="size-4 text-red-700" />
                   <AlertTitle className="text-xs font-semibold">Invitation Inactive</AlertTitle>
                   <AlertDescription className="text-xs">
                     This invitation has status{" "}
@@ -165,8 +165,8 @@ export function InvitationAcceptPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   {submitError && (
-                    <Alert className="border-red-500/30 bg-red-500/10 text-red-300 py-2.5">
-                      <AlertCircle className="size-4 text-red-400" />
+                    <Alert className="border-red-500/30 bg-red-500/10 text-red-800 py-2.5">
+                      <AlertCircle className="size-4 text-red-700" />
                       <AlertTitle className="text-xs font-semibold">Error</AlertTitle>
                       <AlertDescription className="text-xs">{submitError}</AlertDescription>
                     </Alert>

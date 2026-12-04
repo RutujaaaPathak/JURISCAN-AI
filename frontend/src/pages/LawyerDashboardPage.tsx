@@ -172,6 +172,7 @@ export function LawyerDashboardPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <PageHeader
+        eyebrow="Advocate chambers"
         title="Lawyer workspace"
         description={`${ROLE_META[role].label} workspace · Triage available matters and manage the cases assigned to you.`}
         actions={
